@@ -82,7 +82,7 @@ pre.out { font-family: var(--mono); font-size: 12px; background: var(--bg); bord
 
 <div class="wrap">
   <header class="stack">
-    <h3>LensAudit · expert audit study</h3>
+    <h3>LensAudit · expert baseline</h3>
     <h1>Would you trust this lens model?</h1>
   </header>
 
@@ -104,21 +104,20 @@ pre.out { font-family: var(--mono); font-size: 12px; background: var(--bg); bord
       <p class="muted">The pipeline fits a single power-law (EPL) mass with external shear and an elliptical Sérsic source.</p>
     </div>
     <div class="card">
-      <h2>About you</h2>
+      <h2>Your author details</h2>
+      <p class="muted">As a co-author, your judgements form the paper's expert baseline. We use these details for the author list.</p>
       <div class="row2">
-        <label class="field" for="f-name">Name<input type="text" id="f-name" autocomplete="name"></label>
+        <label class="field" for="f-name">Name as it should appear in the author list<input type="text" id="f-name" autocomplete="name"></label>
         <label class="field" for="f-email">Email<input type="email" id="f-email" autocomplete="email"></label>
       </div>
       <div class="row2">
-        <label class="field" for="f-role">Current position
-          <select id="f-role"><option value="">Choose…</option><option>PhD student</option><option>Postdoc</option><option>Faculty / staff scientist</option><option>Other</option></select>
-        </label>
+        <label class="field" for="f-affiliation">Affiliation<input type="text" id="f-affiliation" autocomplete="organization"></label>
         <label class="field" for="f-years">Years of hands-on lens modelling
           <select id="f-years"><option value="">Choose…</option><option>&lt;1</option><option>1–3</option><option>3–6</option><option>6+</option></select>
         </label>
       </div>
-      <label class="check" for="f-consent"><input type="checkbox" id="f-consent"><span>I agree that my anonymised answers may be used and published as the human-expert baseline in the LensAudit paper and dataset.</span></label>
-      <label class="check" for="f-credit"><input type="checkbox" id="f-credit"><span>Please list me by name in the paper (as agreed in the invitation).</span></label>
+      <label class="check" for="f-consent"><input type="checkbox" id="f-consent"><span>I am contributing these judgements as a co-author of the LensAudit paper.</span></label>
+      <label class="check" for="f-credit"><input type="checkbox" id="f-credit"><span>I have not seen the answer key or the true parameters of these systems, and I will answer each fit on my own.</span></label>
       <p id="intro-err" class="err" hidden></p>
       <div class="nav"><span></span><button class="primary" id="b-start">Start review</button></div>
     </div>
@@ -173,7 +172,7 @@ pre.out { font-family: var(--mono); font-size: 12px; background: var(--bg); bord
   <section id="v-done" class="stack" hidden>
     <div class="card">
       <h2>Thank you. One last step</h2>
-      <p>Copy your answers below and paste them into a reply to the invitation email. Nothing is sent automatically.</p>
+      <p>Copy your answers below and paste them into a reply to the invitation email. Nothing is sent automatically. Once every expert has answered, we will send you the answer key, the results and the draft manuscript.</p>
       <div class="nav"><button class="primary" id="b-copy">Copy answers</button><span id="copy-msg" class="ok" hidden></span></div>
       <pre class="out" id="out"></pre>
       <div class="nav"><button id="b-back">Back to the last item</button></div>
@@ -204,15 +203,15 @@ pre.out { font-family: var(--mono); font-size: 12px; background: var(--bg); bord
   function show(v) { ["intro", "item", "done"].forEach((n) => { $("v-" + n).hidden = n !== v; }); window.scrollTo(0, 0); }
 
   // intro
-  const ef = ["name", "email", "role", "years"];
+  const ef = ["name", "email", "affiliation", "years"];
   ef.forEach((k) => { if (st.expert[k]) $("f-" + k).value = st.expert[k]; });
-  $("f-consent").checked = !!st.expert.consent; $("f-credit").checked = !!st.expert.credit;
+  $("f-consent").checked = !!st.expert.coauthor; $("f-credit").checked = !!st.expert.blind;
   $("b-start").addEventListener("click", () => {
     ef.forEach((k) => { st.expert[k] = $("f-" + k).value.trim(); });
-    st.expert.consent = $("f-consent").checked; st.expert.credit = $("f-credit").checked;
+    st.expert.coauthor = $("f-consent").checked; st.expert.blind = $("f-credit").checked;
     const err = $("intro-err");
-    if (!st.expert.name || !st.expert.email || !st.expert.years) { err.textContent = "Please fill in your name, email and modelling experience."; err.hidden = false; return; }
-    if (!st.expert.consent) { err.textContent = "Please tick the consent box to continue."; err.hidden = false; return; }
+    if (!st.expert.name || !st.expert.email || !st.expert.affiliation || !st.expert.years) { err.textContent = "Please fill in your name, email, affiliation and modelling experience."; err.hidden = false; return; }
+    if (!st.expert.coauthor || !st.expert.blind) { err.textContent = "Please tick both boxes to continue."; err.hidden = false; return; }
     err.hidden = true; st.started = st.started || new Date().toISOString(); save();
     const firstOpen = items.findIndex((it) => !complete(st.answers[it.id]));
     renderItem(firstOpen < 0 ? 0 : firstOpen);
