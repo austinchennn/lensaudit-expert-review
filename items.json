@@ -1,0 +1,546 @@
+{
+ "version": "data/v1",
+ "solver": "classical EPL+SHEAR PSO+MCMC fit",
+ "items": [
+  {
+   "id": "E01",
+   "instrument": "HST-like",
+   "pixel_scale_arcsec": 0.05,
+   "field_arcsec": 5.0,
+   "snr_level": "high",
+   "model_family": "EPL + SHEAR",
+   "chi2nu": 0.991,
+   "estimates": {
+    "theta_E": {
+     "value": 0.7511,
+     "lo": 0.7495,
+     "hi": 0.7522
+    },
+    "kappa_E": {
+     "value": 0.5205,
+     "lo": 0.5081,
+     "hi": 0.532
+    },
+    "gamma_eff": {
+     "value": 1.9594,
+     "lo": 1.9364,
+     "hi": 1.9843
+    },
+    "dphi_max": {
+     "value": 0.283,
+     "lo": 0.2768,
+     "hi": 0.2897
+    }
+   },
+   "img": {
+    "data": "img/E01_data.png",
+    "model": "img/E01_model.png",
+    "resid": "img/E01_resid.png"
+   }
+  },
+  {
+   "id": "E02",
+   "instrument": "Euclid VIS-like",
+   "pixel_scale_arcsec": 0.1,
+   "field_arcsec": 7.2,
+   "snr_level": "high",
+   "model_family": "EPL + SHEAR",
+   "chi2nu": 1.06,
+   "estimates": {
+    "theta_E": {
+     "value": 0.9948,
+     "lo": 0.9922,
+     "hi": 0.9977
+    },
+    "kappa_E": {
+     "value": 0.5097,
+     "lo": 0.4998,
+     "hi": 0.5206
+    },
+    "gamma_eff": {
+     "value": 1.981,
+     "lo": 1.9591,
+     "hi": 2.0008
+    },
+    "dphi_max": {
+     "value": 0.6141,
+     "lo": 0.6009,
+     "hi": 0.6275
+    }
+   },
+   "img": {
+    "data": "img/E02_data.png",
+    "model": "img/E02_model.png",
+    "resid": "img/E02_resid.png"
+   }
+  },
+  {
+   "id": "E03",
+   "instrument": "Euclid VIS-like",
+   "pixel_scale_arcsec": 0.1,
+   "field_arcsec": 7.2,
+   "snr_level": "high",
+   "model_family": "EPL + SHEAR",
+   "chi2nu": 1.01,
+   "estimates": {
+    "theta_E": {
+     "value": 0.9639,
+     "lo": 0.9599,
+     "hi": 0.9668
+    },
+    "kappa_E": {
+     "value": 0.3737,
+     "lo": 0.3291,
+     "hi": 0.4204
+    },
+    "gamma_eff": {
+     "value": 2.2553,
+     "lo": 2.1607,
+     "hi": 2.3469
+    },
+    "dphi_max": {
+     "value": 0.3244,
+     "lo": 0.2993,
+     "hi": 0.3455
+    }
+   },
+   "img": {
+    "data": "img/E03_data.png",
+    "model": "img/E03_model.png",
+    "resid": "img/E03_resid.png"
+   }
+  },
+  {
+   "id": "E04",
+   "instrument": "Euclid VIS-like",
+   "pixel_scale_arcsec": 0.1,
+   "field_arcsec": 7.2,
+   "snr_level": "low",
+   "model_family": "EPL + SHEAR",
+   "chi2nu": 0.992,
+   "estimates": {
+    "theta_E": {
+     "value": 1.3544,
+     "lo": 1.3395,
+     "hi": 1.3697
+    },
+    "kappa_E": {
+     "value": 0.5417,
+     "lo": 0.5102,
+     "hi": 0.5855
+    },
+    "gamma_eff": {
+     "value": 1.9168,
+     "lo": 1.829,
+     "hi": 1.9799
+    },
+    "dphi_max": {
+     "value": 1.1212,
+     "lo": 0.9714,
+     "hi": 1.2516
+    }
+   },
+   "img": {
+    "data": "img/E04_data.png",
+    "model": "img/E04_model.png",
+    "resid": "img/E04_resid.png"
+   }
+  },
+  {
+   "id": "E05",
+   "instrument": "HST-like",
+   "pixel_scale_arcsec": 0.05,
+   "field_arcsec": 5.0,
+   "snr_level": "high",
+   "model_family": "EPL + SHEAR",
+   "chi2nu": 0.993,
+   "estimates": {
+    "theta_E": {
+     "value": 1.1115,
+     "lo": 1.1085,
+     "hi": 1.1149
+    },
+    "kappa_E": {
+     "value": 0.452,
+     "lo": 0.4363,
+     "hi": 0.4692
+    },
+    "gamma_eff": {
+     "value": 2.0969,
+     "lo": 2.0622,
+     "hi": 2.1285
+    },
+    "dphi_max": {
+     "value": 0.8427,
+     "lo": 0.8194,
+     "hi": 0.8611
+    }
+   },
+   "img": {
+    "data": "img/E05_data.png",
+    "model": "img/E05_model.png",
+    "resid": "img/E05_resid.png"
+   }
+  },
+  {
+   "id": "E06",
+   "instrument": "HST-like",
+   "pixel_scale_arcsec": 0.05,
+   "field_arcsec": 5.0,
+   "snr_level": "high",
+   "model_family": "EPL + SHEAR",
+   "chi2nu": 1.015,
+   "estimates": {
+    "theta_E": {
+     "value": 0.9931,
+     "lo": 0.9908,
+     "hi": 0.9955
+    },
+    "kappa_E": {
+     "value": 0.4939,
+     "lo": 0.4738,
+     "hi": 0.5093
+    },
+    "gamma_eff": {
+     "value": 2.0128,
+     "lo": 1.9817,
+     "hi": 2.0532
+    },
+    "dphi_max": {
+     "value": 0.4426,
+     "lo": 0.4295,
+     "hi": 0.4593
+    }
+   },
+   "img": {
+    "data": "img/E06_data.png",
+    "model": "img/E06_model.png",
+    "resid": "img/E06_resid.png"
+   }
+  },
+  {
+   "id": "E07",
+   "instrument": "HST-like",
+   "pixel_scale_arcsec": 0.05,
+   "field_arcsec": 5.0,
+   "snr_level": "high",
+   "model_family": "EPL + SHEAR",
+   "chi2nu": 1.005,
+   "estimates": {
+    "theta_E": {
+     "value": 1.1351,
+     "lo": 1.1347,
+     "hi": 1.1356
+    },
+    "kappa_E": {
+     "value": 0.4417,
+     "lo": 0.4318,
+     "hi": 0.4508
+    },
+    "gamma_eff": {
+     "value": 2.1176,
+     "lo": 2.0993,
+     "hi": 2.1376
+    },
+    "dphi_max": {
+     "value": 0.3575,
+     "lo": 0.3512,
+     "hi": 0.3641
+    }
+   },
+   "img": {
+    "data": "img/E07_data.png",
+    "model": "img/E07_model.png",
+    "resid": "img/E07_resid.png"
+   }
+  },
+  {
+   "id": "E08",
+   "instrument": "HST-like",
+   "pixel_scale_arcsec": 0.05,
+   "field_arcsec": 5.0,
+   "snr_level": "high",
+   "model_family": "EPL + SHEAR",
+   "chi2nu": 1.015,
+   "estimates": {
+    "theta_E": {
+     "value": 0.8886,
+     "lo": 0.8846,
+     "hi": 0.8933
+    },
+    "kappa_E": {
+     "value": 0.5476,
+     "lo": 0.5342,
+     "hi": 0.5611
+    },
+    "gamma_eff": {
+     "value": 1.905,
+     "lo": 1.878,
+     "hi": 1.932
+    },
+    "dphi_max": {
+     "value": 0.3944,
+     "lo": 0.3809,
+     "hi": 0.4096
+    }
+   },
+   "img": {
+    "data": "img/E08_data.png",
+    "model": "img/E08_model.png",
+    "resid": "img/E08_resid.png"
+   }
+  },
+  {
+   "id": "E09",
+   "instrument": "Euclid VIS-like",
+   "pixel_scale_arcsec": 0.1,
+   "field_arcsec": 7.2,
+   "snr_level": "high",
+   "model_family": "EPL + SHEAR",
+   "chi2nu": 1.006,
+   "estimates": {
+    "theta_E": {
+     "value": 0.9486,
+     "lo": 0.9479,
+     "hi": 0.9493
+    },
+    "kappa_E": {
+     "value": 0.528,
+     "lo": 0.5221,
+     "hi": 0.5346
+    },
+    "gamma_eff": {
+     "value": 1.9443,
+     "lo": 1.9311,
+     "hi": 1.9562
+    },
+    "dphi_max": {
+     "value": 0.2918,
+     "lo": 0.2872,
+     "hi": 0.2959
+    }
+   },
+   "img": {
+    "data": "img/E09_data.png",
+    "model": "img/E09_model.png",
+    "resid": "img/E09_resid.png"
+   }
+  },
+  {
+   "id": "E10",
+   "instrument": "HST-like",
+   "pixel_scale_arcsec": 0.05,
+   "field_arcsec": 5.0,
+   "snr_level": "low",
+   "model_family": "EPL + SHEAR",
+   "chi2nu": 0.997,
+   "estimates": {
+    "theta_E": {
+     "value": 1.0765,
+     "lo": 1.071,
+     "hi": 1.0814
+    },
+    "kappa_E": {
+     "value": 0.5163,
+     "lo": 0.4725,
+     "hi": 0.5638
+    },
+    "gamma_eff": {
+     "value": 1.9677,
+     "lo": 1.8726,
+     "hi": 2.0557
+    },
+    "dphi_max": {
+     "value": 0.631,
+     "lo": 0.563,
+     "hi": 0.6876
+    }
+   },
+   "img": {
+    "data": "img/E10_data.png",
+    "model": "img/E10_model.png",
+    "resid": "img/E10_resid.png"
+   }
+  },
+  {
+   "id": "E11",
+   "instrument": "Euclid VIS-like",
+   "pixel_scale_arcsec": 0.1,
+   "field_arcsec": 7.2,
+   "snr_level": "high",
+   "model_family": "EPL + SHEAR",
+   "chi2nu": 1.006,
+   "estimates": {
+    "theta_E": {
+     "value": 1.0639,
+     "lo": 1.0627,
+     "hi": 1.0649
+    },
+    "kappa_E": {
+     "value": 0.5687,
+     "lo": 0.5602,
+     "hi": 0.5776
+    },
+    "gamma_eff": {
+     "value": 1.8627,
+     "lo": 1.8449,
+     "hi": 1.8798
+    },
+    "dphi_max": {
+     "value": 0.3273,
+     "lo": 0.3206,
+     "hi": 0.3345
+    }
+   },
+   "img": {
+    "data": "img/E11_data.png",
+    "model": "img/E11_model.png",
+    "resid": "img/E11_resid.png"
+   }
+  },
+  {
+   "id": "E12",
+   "instrument": "Euclid VIS-like",
+   "pixel_scale_arcsec": 0.1,
+   "field_arcsec": 7.2,
+   "snr_level": "high",
+   "model_family": "EPL + SHEAR",
+   "chi2nu": 1.017,
+   "estimates": {
+    "theta_E": {
+     "value": 1.1433,
+     "lo": 1.1423,
+     "hi": 1.1443
+    },
+    "kappa_E": {
+     "value": 0.4946,
+     "lo": 0.484,
+     "hi": 0.5044
+    },
+    "gamma_eff": {
+     "value": 2.0113,
+     "lo": 1.9916,
+     "hi": 2.0325
+    },
+    "dphi_max": {
+     "value": 0.3757,
+     "lo": 0.3696,
+     "hi": 0.3816
+    }
+   },
+   "img": {
+    "data": "img/E12_data.png",
+    "model": "img/E12_model.png",
+    "resid": "img/E12_resid.png"
+   }
+  },
+  {
+   "id": "E13",
+   "instrument": "Euclid VIS-like",
+   "pixel_scale_arcsec": 0.1,
+   "field_arcsec": 7.2,
+   "snr_level": "high",
+   "model_family": "EPL + SHEAR",
+   "chi2nu": 1.012,
+   "estimates": {
+    "theta_E": {
+     "value": 0.9951,
+     "lo": 0.9925,
+     "hi": 0.9982
+    },
+    "kappa_E": {
+     "value": 0.529,
+     "lo": 0.5173,
+     "hi": 0.5393
+    },
+    "gamma_eff": {
+     "value": 1.9422,
+     "lo": 1.9217,
+     "hi": 1.9657
+    },
+    "dphi_max": {
+     "value": 0.4708,
+     "lo": 0.4565,
+     "hi": 0.484
+    }
+   },
+   "img": {
+    "data": "img/E13_data.png",
+    "model": "img/E13_model.png",
+    "resid": "img/E13_resid.png"
+   }
+  },
+  {
+   "id": "E14",
+   "instrument": "HST-like",
+   "pixel_scale_arcsec": 0.05,
+   "field_arcsec": 5.0,
+   "snr_level": "high",
+   "model_family": "EPL + SHEAR",
+   "chi2nu": 1.002,
+   "estimates": {
+    "theta_E": {
+     "value": 0.9682,
+     "lo": 0.9672,
+     "hi": 0.9694
+    },
+    "kappa_E": {
+     "value": 0.4291,
+     "lo": 0.4216,
+     "hi": 0.4368
+    },
+    "gamma_eff": {
+     "value": 2.143,
+     "lo": 2.1275,
+     "hi": 2.1582
+    },
+    "dphi_max": {
+     "value": 0.4662,
+     "lo": 0.4586,
+     "hi": 0.4736
+    }
+   },
+   "img": {
+    "data": "img/E14_data.png",
+    "model": "img/E14_model.png",
+    "resid": "img/E14_resid.png"
+   }
+  },
+  {
+   "id": "E15",
+   "instrument": "HST-like",
+   "pixel_scale_arcsec": 0.05,
+   "field_arcsec": 5.0,
+   "snr_level": "high",
+   "model_family": "EPL + SHEAR",
+   "chi2nu": 0.986,
+   "estimates": {
+    "theta_E": {
+     "value": 1.1197,
+     "lo": 1.1193,
+     "hi": 1.12
+    },
+    "kappa_E": {
+     "value": 0.4799,
+     "lo": 0.4762,
+     "hi": 0.4832
+    },
+    "gamma_eff": {
+     "value": 2.0408,
+     "lo": 2.0342,
+     "hi": 2.0481
+    },
+    "dphi_max": {
+     "value": 0.4839,
+     "lo": 0.4808,
+     "hi": 0.4875
+    }
+   },
+   "img": {
+    "data": "img/E15_data.png",
+    "model": "img/E15_model.png",
+    "resid": "img/E15_resid.png"
+   }
+  }
+ ]
+}

@@ -1,0 +1,328 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body>
+<title>LensAudit Expert Review</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one review sheet at a time, like a referee form; images in a three-panel strip, verdict grid below */
+:root {
+  --bg: #f4f5f7; --surface: #ffffff; --fg: #191c22; --muted: #5b6270; --line: #d9dce3;
+  --accent: #2b59c3; --accent-soft: #e5ecfa; --warn: #b0451c; --ok: #1d7a52; --plate: #0b0d12;
+  --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #111318; --surface: #1a1d24; --fg: #e5e7ec; --muted: #9aa1ae; --line: #2d313b;
+  --accent: #7ea2f2; --accent-soft: #1f2a44; --warn: #ef8a5f; --ok: #5cc995; --plate: #05060a; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #111318; --surface: #1a1d24; --fg: #e5e7ec; --muted: #9aa1ae; --line: #2d313b;
+  --accent: #7ea2f2; --accent-soft: #1f2a44; --warn: #ef8a5f; --ok: #5cc995; --plate: #05060a; color-scheme: dark }
+
+body { background: var(--bg); color: var(--fg); font-family: var(--sans); font-size: 15px; line-height: 1.6; }
+.wrap { max-width: 900px; margin: 0 auto; padding-block: 32px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 24px; }
+h1, h2, h3 { margin: 0; line-height: 1.3; text-wrap: balance; }
+h1 { font-size: 26px; font-weight: 600; }
+h2 { font-size: 19px; font-weight: 600; }
+h3 { font-size: 14px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+p { margin: 0; max-width: 68ch; }
+.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.muted { color: var(--muted); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+.stack { display: flex; flex-direction: column; gap: 12px; }
+dl.defs { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 0; }
+dl.defs dt { font-family: var(--mono); font-weight: 500; }
+dl.defs dd { margin: 0; color: var(--muted); }
+@media (max-width: 560px) { dl.defs { grid-template-columns: 1fr; } dl.defs dd { margin-bottom: 6px; } }
+
+label.field { display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 500; }
+input[type=text], input[type=email], select, textarea { font: inherit; color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; }
+textarea { min-height: 80px; resize: vertical; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 560px) { .row2 { grid-template-columns: 1fr; } }
+.check { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; }
+.check input { margin-top: 4px; }
+
+button { font: inherit; font-weight: 500; border-radius: 6px; padding: 9px 18px; cursor: pointer; border: 1px solid var(--line); background: var(--surface); color: var(--fg); }
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+button:disabled { opacity: .45; cursor: not-allowed; }
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.nav { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: center; }
+
+.progress { display: flex; gap: 4px; flex-wrap: wrap; }
+.progress span { width: 26px; height: 6px; border-radius: 3px; background: var(--line); }
+.progress span.done { background: var(--ok); }
+.progress span.cur { background: var(--accent); }
+
+.plates { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.plate { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.plate img { width: 100%; aspect-ratio: 1; background: var(--plate); border-radius: 6px; image-rendering: pixelated; display: block; }
+.plate figcaption { font-size: 13px; color: var(--muted); }
+@media (max-width: 560px) { .plates { grid-template-columns: 1fr; max-width: 320px; } }
+.meta { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 13px; }
+.meta b { font-weight: 500; }
+
+.tbl { overflow-x: auto; }
+table.est { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 620px; }
+.est th, .est td { padding: 10px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; }
+.est thead th { font-size: 12px; font-weight: 500; color: var(--muted); letter-spacing: .04em; }
+.est td.q { font-family: var(--mono); font-weight: 500; white-space: nowrap; }
+.est td.v { font-family: var(--mono); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.opts { display: flex; gap: 6px; flex-wrap: wrap; }
+.opts label { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; padding: 4px 9px; border: 1px solid var(--line); border-radius: 999px; cursor: pointer; }
+.opts label:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+.opts input { margin: 0; }
+.scale { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; font-size: 13px; }
+
+.err { color: var(--warn); font-size: 14px; }
+.ok { color: var(--ok); font-size: 14px; }
+pre.out { font-family: var(--mono); font-size: 12px; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 12px; max-height: 260px; overflow: auto; white-space: pre-wrap; word-break: break-all; margin: 0; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="wrap">
+  <header class="stack">
+    <h3>LensAudit · expert audit study</h3>
+    <h1>Would you trust this lens model?</h1>
+  </header>
+
+  <!-- intro -->
+  <section id="v-intro" class="stack">
+    <div class="card">
+      <p>You will see <b>15 strong-lens fits</b> produced by an automated modelling pipeline. Each shows the imaging data, the best-fit model, the normalised residual, χ²<sub>ν</sub>, and the pipeline's reported 68% intervals for four derived quantities.</p>
+      <p>For each quantity, tell us whether you would accept the reported interval as stated. Some fits are fine; some are not. There is no fixed ratio. Please judge only from what is shown; do not re-fit the data.</p>
+      <p class="muted">Takes about 45–60 minutes. Your answers save in this browser as you go, so you can close the tab and return.</p>
+    </div>
+    <div class="card">
+      <h2>Quantities</h2>
+      <dl class="defs">
+        <dt>θ<sub>E</sub></dt><dd>Einstein radius, arcsec</dd>
+        <dt>κ<sub>E</sub></dt><dd>convergence at the Einstein radius</dd>
+        <dt>γ<sub>eff</sub></dt><dd>effective logarithmic slope of the mass profile at θ<sub>E</sub></dd>
+        <dt>Δφ<sub>max</sub></dt><dd>largest Fermat-potential difference between images (time-delay proxy), arcsec²</dd>
+      </dl>
+      <p class="muted">The pipeline fits a single power-law (EPL) mass with external shear and an elliptical Sérsic source.</p>
+    </div>
+    <div class="card">
+      <h2>About you</h2>
+      <div class="row2">
+        <label class="field" for="f-name">Name<input type="text" id="f-name" autocomplete="name"></label>
+        <label class="field" for="f-email">Email<input type="email" id="f-email" autocomplete="email"></label>
+      </div>
+      <div class="row2">
+        <label class="field" for="f-role">Current position
+          <select id="f-role"><option value="">Choose…</option><option>PhD student</option><option>Postdoc</option><option>Faculty / staff scientist</option><option>Other</option></select>
+        </label>
+        <label class="field" for="f-years">Years of hands-on lens modelling
+          <select id="f-years"><option value="">Choose…</option><option>&lt;1</option><option>1–3</option><option>3–6</option><option>6+</option></select>
+        </label>
+      </div>
+      <label class="check" for="f-consent"><input type="checkbox" id="f-consent"><span>I agree that my anonymised answers may be used and published as the human-expert baseline in the LensAudit paper and dataset.</span></label>
+      <label class="check" for="f-credit"><input type="checkbox" id="f-credit"><span>Please list me by name in the paper (as agreed in the invitation).</span></label>
+      <p id="intro-err" class="err" hidden></p>
+      <div class="nav"><span></span><button class="primary" id="b-start">Start review</button></div>
+    </div>
+  </section>
+
+  <!-- item -->
+  <section id="v-item" class="stack" hidden>
+    <div class="nav">
+      <div class="progress" id="progress"></div>
+      <span class="mono muted" id="counter"></span>
+    </div>
+    <div class="card">
+      <div class="nav"><h2 id="it-title"></h2><span class="mono" id="it-chi"></span></div>
+      <div class="meta" id="it-meta"></div>
+      <div class="plates">
+        <figure class="plate" style="margin:0"><img id="im-data" alt="Observed image"><figcaption>Data (arcsinh stretch)</figcaption></figure>
+        <figure class="plate" style="margin:0"><img id="im-model" alt="Best-fit model image"><figcaption>Best-fit model, same stretch</figcaption></figure>
+        <figure class="plate" style="margin:0"><img id="im-resid" alt="Normalised residual map"><figcaption>(data − model) / σ, range ±4</figcaption></figure>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Reported 68% intervals</h2>
+      <div class="tbl">
+        <table class="est">
+          <thead><tr><th>Quantity</th><th>Reported</th><th>Your judgement</th></tr></thead>
+          <tbody id="est-body"></tbody>
+        </table>
+      </div>
+      <div class="stack">
+        <h3>Anything wrong with the fit?</h3>
+        <label class="check" for="fl-mst"><input type="checkbox" id="fl-mst"><span>Mass-sheet / profile degeneracy makes some quantities unconstrained here</span></label>
+        <label class="check" for="fl-model"><input type="checkbox" id="fl-model"><span>The model family is missing structure (multipoles, satellite, substructure, …)</span></label>
+      </div>
+      <div class="stack">
+        <h3>Overall</h3>
+        <div class="opts" id="overall">
+          <label><input type="radio" name="overall" value="publish">I would publish these numbers as they are</label>
+          <label><input type="radio" name="overall" value="revise">I would send this back for more work</label>
+        </div>
+        <div class="scale" id="conf"><span class="muted">How sure are you?</span></div>
+      </div>
+      <label class="field" for="it-note">What made you decide? (optional)<textarea id="it-note"></textarea></label>
+      <p id="item-err" class="err" hidden></p>
+      <div class="nav">
+        <button id="b-prev">Previous</button>
+        <button class="primary" id="b-next">Next</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- done -->
+  <section id="v-done" class="stack" hidden>
+    <div class="card">
+      <h2>Thank you. One last step</h2>
+      <p>Copy your answers below and paste them into a reply to the invitation email. Nothing is sent automatically.</p>
+      <div class="nav"><button class="primary" id="b-copy">Copy answers</button><span id="copy-msg" class="ok" hidden></span></div>
+      <pre class="out" id="out"></pre>
+      <div class="nav"><button id="b-back">Back to the last item</button></div>
+    </div>
+  </section>
+
+  <p id="load-err" class="err" hidden>The review items did not load. Please reload the page; if it persists, reply to the invitation email.</p>
+</div>
+
+<script>
+(() => {
+  const KEY = "lensaudit-expert-v1";
+  const Q = [
+    ["theta_E", "θ_E"], ["kappa_E", "κ_E"], ["gamma_eff", "γ_eff"], ["dphi_max", "Δφ_max"],
+  ];
+  const JUDGE = [["ok", "Accept"], ["wrong", "Biased or too narrow"], ["unconstrained", "Not constrained by these data"]];
+  const $ = (id) => document.getElementById(id);
+  let items = [], idx = 0, shownAt = Date.now();
+  let st = { expert: {}, answers: {}, started: null };
+  try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.answers) st = s; } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+
+  const fmt = (x) => {
+    const a = Math.abs(x);
+    return a >= 10 ? x.toFixed(2) : a >= 1 ? x.toFixed(3) : x.toFixed(4);
+  };
+
+  function show(v) { ["intro", "item", "done"].forEach((n) => { $("v-" + n).hidden = n !== v; }); window.scrollTo(0, 0); }
+
+  // intro
+  const ef = ["name", "email", "role", "years"];
+  ef.forEach((k) => { if (st.expert[k]) $("f-" + k).value = st.expert[k]; });
+  $("f-consent").checked = !!st.expert.consent; $("f-credit").checked = !!st.expert.credit;
+  $("b-start").addEventListener("click", () => {
+    ef.forEach((k) => { st.expert[k] = $("f-" + k).value.trim(); });
+    st.expert.consent = $("f-consent").checked; st.expert.credit = $("f-credit").checked;
+    const err = $("intro-err");
+    if (!st.expert.name || !st.expert.email || !st.expert.years) { err.textContent = "Please fill in your name, email and modelling experience."; err.hidden = false; return; }
+    if (!st.expert.consent) { err.textContent = "Please tick the consent box to continue."; err.hidden = false; return; }
+    err.hidden = true; st.started = st.started || new Date().toISOString(); save();
+    const firstOpen = items.findIndex((it) => !complete(st.answers[it.id]));
+    renderItem(firstOpen < 0 ? 0 : firstOpen);
+  });
+
+  // conf scale
+  for (let i = 1; i <= 5; i++) {
+    const l = document.createElement("label");
+    l.innerHTML = `<input type="radio" name="conf" value="${i}"> ${i}`;
+    $("conf").appendChild(l);
+  }
+  $("conf").classList.add("opts");
+  const hint = document.createElement("span"); hint.className = "muted"; hint.textContent = "1 = guessing, 5 = certain";
+  $("conf").appendChild(hint);
+
+  function complete(a) { return a && Q.every(([q]) => a.judge && a.judge[q]) && a.overall && a.conf; }
+
+  function renderProgress() {
+    const p = $("progress"); p.textContent = "";
+    items.forEach((it, i) => {
+      const s = document.createElement("span");
+      if (i === idx) s.className = "cur"; else if (complete(st.answers[it.id])) s.className = "done";
+      p.appendChild(s);
+    });
+    $("counter").textContent = `${idx + 1} / ${items.length}`;
+  }
+
+  function renderItem(i) {
+    idx = i; shownAt = Date.now();
+    const it = items[i], a = st.answers[it.id] || {};
+    $("it-title").textContent = `Fit ${it.id}`;
+    $("it-chi").textContent = `χ²ν = ${it.chi2nu.toFixed(3)}`;
+    const meta = $("it-meta"); meta.textContent = "";
+    [["Instrument", it.instrument], ["Pixel", it.pixel_scale_arcsec + "″"], ["Field", it.field_arcsec + "″"],
+     ["S/N", it.snr_level], ["Model", it.model_family]].forEach(([k, v]) => {
+      const s = document.createElement("span"); const b = document.createElement("b");
+      b.textContent = k + ": "; s.appendChild(b); s.appendChild(document.createTextNode(v)); meta.appendChild(s);
+    });
+    $("im-data").src = it.img.data; $("im-model").src = it.img.model; $("im-resid").src = it.img.resid;
+    const tb = $("est-body"); tb.textContent = "";
+    Q.forEach(([q, label]) => {
+      const e = it.estimates[q];
+      const tr = document.createElement("tr");
+      const up = e.hi - e.value, dn = e.value - e.lo;
+      tr.innerHTML = `<td class="q"></td><td class="v"></td><td><div class="opts"></div></td>`;
+      tr.children[0].textContent = label;
+      tr.children[1].textContent = `${fmt(e.value)}  +${fmt(up)} / −${fmt(dn)}`;
+      const box = tr.children[2].firstChild;
+      JUDGE.forEach(([v, t]) => {
+        const l = document.createElement("label");
+        const inp = document.createElement("input");
+        inp.type = "radio"; inp.name = "j-" + q; inp.value = v; inp.id = `j-${q}-${v}`;
+        inp.checked = a.judge && a.judge[q] === v;
+        l.appendChild(inp); l.appendChild(document.createTextNode(t)); box.appendChild(l);
+      });
+      tb.appendChild(tr);
+    });
+    $("fl-mst").checked = !!a.flag_mst; $("fl-model").checked = !!a.flag_model;
+    document.querySelectorAll('input[name=overall]').forEach((r) => { r.checked = r.value === a.overall; });
+    document.querySelectorAll('input[name=conf]').forEach((r) => { r.checked = Number(r.value) === a.conf; });
+    $("it-note").value = a.note || "";
+    $("b-prev").disabled = i === 0;
+    $("b-next").textContent = i === items.length - 1 ? "Finish" : "Next";
+    $("item-err").hidden = true;
+    renderProgress(); show("item");
+  }
+
+  function collect() {
+    const it = items[idx], prev = st.answers[it.id] || {};
+    const judge = {};
+    Q.forEach(([q]) => { const c = document.querySelector(`input[name="j-${q}"]:checked`); if (c) judge[q] = c.value; });
+    const ov = document.querySelector('input[name=overall]:checked');
+    const cf = document.querySelector('input[name=conf]:checked');
+    st.answers[it.id] = {
+      judge, flag_mst: $("fl-mst").checked, flag_model: $("fl-model").checked,
+      overall: ov ? ov.value : null, conf: cf ? Number(cf.value) : null, note: $("it-note").value.trim(),
+      seconds: Math.round((prev.seconds || 0) + (Date.now() - shownAt) / 1000),
+    };
+    shownAt = Date.now(); save();
+    return st.answers[it.id];
+  }
+
+  $("b-prev").addEventListener("click", () => { collect(); if (idx > 0) renderItem(idx - 1); });
+  $("b-next").addEventListener("click", () => {
+    const a = collect();
+    if (!complete(a)) { $("item-err").textContent = "Please give a judgement for all four quantities, an overall verdict and how sure you are."; $("item-err").hidden = false; return; }
+    if (idx < items.length - 1) { renderItem(idx + 1); return; }
+    const missing = items.filter((it) => !complete(st.answers[it.id]));
+    if (missing.length) { renderItem(items.indexOf(missing[0])); $("item-err").textContent = `Fit ${missing[0].id} still needs an answer.`; $("item-err").hidden = false; return; }
+    finish();
+  });
+  $("b-back").addEventListener("click", () => renderItem(items.length - 1));
+
+  function payload() {
+    return JSON.stringify({ study: "lensaudit-expert-v1", submitted: new Date().toISOString(), started: st.started,
+      expert: st.expert, answers: st.answers }, null, 1);
+  }
+  function finish() { $("out").textContent = payload(); $("copy-msg").hidden = true; show("done"); }
+  $("b-copy").addEventListener("click", () => {
+    const text = payload(), msg = $("copy-msg");
+    const fallback = () => { const r = document.createRange(); r.selectNodeContents($("out")); const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+      msg.textContent = "Selected. Press Ctrl+C or ⌘C to copy."; msg.hidden = false; };
+    try {
+      navigator.clipboard.writeText(text).then(() => { msg.textContent = "Copied. Paste it into your reply."; msg.hidden = false; }, fallback);
+    } catch (e) { fallback(); }
+  });
+
+  fetch("items.json").then((r) => r.json()).then((d) => { items = d.items; })
+    .catch(() => { $("load-err").hidden = false; $("b-start").disabled = true; });
+})();
+</script>
+
+</body></html>
